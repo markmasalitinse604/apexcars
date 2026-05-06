@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width-device-width, initial-scale-1.0" />
+    <title>ApexCars - About</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+    <!-- ===== Navigation Bar ===== -->
+    <nav>
+        <div class="nav-logo">APEX<span>CARS</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="data.html">Database</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== About Hero ===== -->
+    <div class="about-hero">
+        <h1>About ApexCars</h1>
+        <p>Everything you need to know about this project, the dataset and the developer behind it</p>
+    </div>
+
+    <div class="container">
+
+        <!-- ===== About Cards ===== -->
+        <div class="about-grid">
+
+            <!-- ===== Deeveloper Information ===== -->
+            <div class="about-card">
+                <h2>Developer</h2>
+                <div class="dev-avatar">
+                    <img src="images/developer-photo.jpg" alt="Mark" />
+                </div>
+                <p><strong>Name: </strong> Mark Masalitin</p>
+                <p><strong>Course:</strong> Web Development - 1st Year</p>
+                <p>
+                    This project was built as final assignment for Web Development module. I choose the topic of
+                    hypercars
+                    because I find the engineering behind these cars insane - the physics, the materials,
+                    and the sheer ambition involved in pushing vehicles beyond what seemed possible.
+                </p>
+                <p>
+                    The site uses HTML, CSS, and JavaScript. No frameworks were used — everything
+                    is written from scratch including the templating (via Handlebars.js) and data management.
+                </p>
+            </div>
+
+            <!-- ===== Dataset Information ===== -->
+            <div class="about-card">
+                <h2>About the Dataset</h2>
+                <p>
+                    The dataset contains 10 of the world's most notable hypercars, spanning from 2013 to 2022.
+                    Each entry includes 8 properties covering the most important aspects of each vehicle.
+                </p>
+                <p><strong>Properties explained:</strong></p>
+                <ul>
+                    <li><strong>name</strong> — Model name of the car</li>
+                    <li><strong>brand</strong> — The manufacturer</li>
+                    <li><strong>year</strong> — Year the model was introduced</li>
+                    <li><strong>horsepower</strong> — Combined output in HP</li>
+                    <li><strong>top_speed_kmh</strong> — Official or theoretical top speed in km/h</li>
+                    <li><strong>price_usd</strong> — Base price in US dollars at launch</li>
+                    <li><strong>country</strong> — Country of manufacture</li>
+                    <li><strong>limited_edition</strong> — Whether production was/is limited</li>
+                </ul>
+                <p style="margin-top:12px;">
+                    The data is stored in the browser's localStorage so any cars you add or delete on the
+                    Data page will persist between sessions.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- ===== Comment Section ===== -->
+        <div class="comments-section">
+            <h2>Leave a Comment</h2>
+
+            <form class="comment-form" id="comment-form">
+                <input type="text" id="comment-name" placeholder="Your name" required />
+                <textarea id="comment-message" placeholder="Write your comment here..." required></textarea>
+                <div>
+                    <button type="submit" class="btn">Post Comment</button>
+                </div>
+            </form>
+
+            <!-- ===== Rendered by Handlebars ===== -->
+            <div class="comments-list" id="comments-container"></div>
+        </div>
+
+        <!-- FAQ ACCORDION -->
+        <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-item" id="faq-1">
+                <button class="faq-question">
+                    What exactly is a hypercar?
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>A hypercar is a category above supercar. There's no official definition, but generally a hypercar
+                        has over 1,000 horsepower, costs more than $1 million, and uses cutting-edge technology not seen
+                        in regular production cars — like active aerodynamics, hybrid powertrains, or full EV
+                        drivetrains.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" id="faq-2">
+                <button class="faq-question">
+                    Are all hypercars limited edition?
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Most are, but not all. For example, the Ferrari SF90 Stradale in this dataset is not a limited
+                        edition — Ferrari produces it in relatively larger numbers. However, most hypercars are
+                        deliberately scarce to maintain exclusivity and value.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" id="faq-3">
+                <button class="faq-question">
+                    How does the Rimac Nevera compare to petrol hypercars?
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>The Rimac Nevera is an all-electric hypercar with 1,914 HP — making it the most powerful car in
+                        this dataset. Its 0-100 km/h time of 1.97 seconds beats almost every petrol hypercar. The main
+                        trade-off is range and the weight of the battery pack.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" id="faq-4">
+                <button class="faq-question">
+                    Can I add my own cars to the dataset?
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes! Go to the Data page and use the "Add a New Car" form at the top. Fill in all the fields
+                        and click "Add Car". Your new entry will appear immediately and is saved in your browser's
+                        localStorage so it stays after you refresh.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ===== Footer ===== -->
+    <footer>
+        <p>ApexCars &copy; 2026 - Built for a final assignment</p>
+    </footer>
+
+    <!-- ===== Handlebars Template for Comments ===== -->
+    <script id="comment-template" type="text/x-handlebars-template">
+    {{#each comments}}
+    <div class="comment-item">
+      <div class="comment-header">
+        <span class="comment-name">{{name}}</span>
+        <span class="comment-date">{{date}}</span>
+      </div>
+      <div class="comment-text">{{message}}</div>
+    </div>
+    {{/each}}
+    {{#unless comments.length}}
+    <p style="color: var(--text-dim); text-align:center; padding: 20px 0;">No comments yet. Be the first!</p>
+    {{/unless}}
+  </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/handlebars@4.7.8/dist/handlebars.min.js"></script>
+    <script>
+        // ===== Comments =====
+
+        let comments = JSON.parse(localStorage.getItem('comments')) || [];
+
+        const renderComments = () => {
+            const templateSrc = document.querySelector('#comment-template').innerHTML;
+            const template = Handlebars.compile(templateSrc);
+            document.querySelector('#comments-container').innerHTML = template({ comments: comments });
+        };
+
+        const commentForm = document.querySelector('#comment-form');
+
+        commentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.querySelector('#comment-name').value.trim();
+            const message = document.querySelector('#comment-message').value.trim();
+
+            if (!name || !message) return;
+
+            const newComment = {
+                id: Date.now(),
+                name: name,
+                message: message,
+                date: new Date().toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' })
+            };
+
+            // newest comment goes first
+            comments.unshift(newComment);
+            localStorage.setItem('comments', JSON.stringify(comments));
+            renderComments();
+            commentForm.reset();
+        });
+
+        renderComments();
+
+        // ===== FAQ ACCORDION =====
+
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                item.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+
+</html>

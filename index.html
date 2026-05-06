@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width-device-width, initial-scale-1.0" />
+        <title>ApexCars - Home</title>
+        <link rel="stylesheet" href="css/styles.css" />
+    </head>
+
+    <body>
+
+        <!-- ===== Navigation Bar ===== -->
+        <nav>
+            <div class="nav-logo">APEX<span>CARS</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="data.html">Database</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+
+        <!-- ===== Hero ===== -->
+        <section class="hero">
+            <h1>The World's <span>Fastest</span> Cars</h1>
+            <p>Explore the most insane, powerful and expensive hypercars ever built.</p>
+        </section>
+
+        <!-- ===== Intro Cards ===== -->
+        <div class="intro-cards">
+            <div class="intro-card">
+                <h3>10 Hypercars</h3>
+                <p>A curated dataser of the world's most elite cars, from Bugatti to Rimac</p>
+            </div>
+            <div class="intro-card">
+                <h3>1914 HP Max</h3>
+                <p>The Rimac Nevera tops the power charts with an all-electric 1914 horsepower engine</p>
+            </div>
+            <div class="intro-card">
+                <h3>531 km/h Top Speed</h3>
+                <p>The Koenigsegg Jesko Absolute is theretically the fastest car ever engineered</p>
+            </div>
+        </div>
+
+        <!-- ===== Brand Cards With Rollover Effect ===== --> 
+        <section class="brands-section">
+            <h2>Featured Brands</h2>
+            <div class="brands-grid" id="brands-container"></div>
+        </section>
+
+        <!-- ===== Learn More Button and Hidden Section  ===== --> 
+        <div class="facts-btn-wrap">
+            <div class="btn" id="learn-more-btn">Learn More About Hypercars</div>
+        </div>
+        
+        <div class="hidden-section" id="facts-section">
+            <div class="facts-box">
+                <h3>Hypercar Facts You Should Know</h3>
+                <ul>
+                    <li>The term "hypercar" is used for cars that exceed even the performance of supercars — typically over 1,000 HP and $1 million.</li>
+                    <li>Most hypercars are produced in extremely limited numbers, sometimes fewer than 30 units worldwide.</li>
+                    <li>The Bugatti Chiron Super Sport set a record at 304 mph (490 km/h) in testing in 2019.</li>
+                    <li>Electric hypercars like the Rimac Nevera prove that EVs can match and even beat petrol-powered hypercars.</li>
+                    <li>Owning a hypercar often comes with strict usage agreements — some can only be driven on tracks.</li>
+                    <li>Many hypercars use carbon fibre monocoques to keep weight low despite massive power figures.</li>
+                 </ul>
+            </div>
+        </div>
+
+        <!-- ===== Footer  ===== --> 
+        <footer>
+            <p>ApexCars &copy; 2026 - Built for a final assignment</p>
+        </footer>
+
+        <script>
+            // ===== Brand Data for the Rollover Cards =====
+            const brandData = [
+                { name: "Bugatti", icon: "🇫🇷", info: "French luxury brand, founded 1909" },
+                { name: "Koenigsegg", icon: "🇸🇪", info: "Swedish manufacturer, founded 1994" },
+                { name: "Rimac", icon: "🇭🇷", info: "Croatian EV hypercar maker" },
+                { name: "Pagani", icon: "🇮🇹", info: "Italian artisan brand, founded 1992" },
+                { name: "McLaren", icon: "🇬🇧", info: "British manufacturer, founded 1963" },
+                { name: "Ferrari", icon: "🇮🇹", info: "Italian icon, founded 1939" },
+                { name: "Lamborghini", icon: "🇮🇹", info: "Italian bulls, founded 1963" },
+                { name: "Porsche", icon: "🇩🇪", info: "German engineer, founded 1931" },
+                { name: "Aston Martin", icon: "🇬🇧", info: "British elegance since 1913" },
+                { name: "Mercedes", icon: "🇩🇪", info: "German luxury giant, F1 engineers" }
+            ];
+
+            // ===== Hover Color for Each Card =====
+            const hoverColors =[
+                "#1a0a00", "#001a0a", "#000a1a", "#1a001a",
+                "#0a1a00", "#1a1a00", "#001a1a", "#0a001a",
+                "#1a0a0a", "#0a0a1a"
+            ];
+
+            const brandsContainer = document.querySelector('#brands-container');
+
+            // ===== Build Brand Cards =====
+            brandData.forEach((brand, i) => {
+                const card = document.createElement('div');
+                card.className = 'brand-card';
+                card.innerHTML = `
+                    <div class="brand-icon">${brand.icon}</div>
+                    <div class="brand-name">${brand.name}</div>
+                    <div class="brand-tooltip">${brand.info}</div>
+                `;
+
+            // ===== Rollover Effect Using addEventListener =====
+            card.addEventListener('mouseover', () => {
+                card.style.backgroundColor = hoverColors[i];
+                card.classList.add('hovered');
+            });
+
+            card.addEventListener('mouseout', () => {
+                card.style.backgroundColor = '';
+                card.classList.remove('hovered');
+            })
+
+            brandsContainer.appendChild(card);
+            })
+
+            // ===== Show / Hide Facts Section =====
+            const learnBtn = document.querySelector('#learn-more-btn');
+            const factsSection = document.querySelector('#facts-section');
+
+            learnBtn.addEventListener('click', () => {
+                factsSection.classList.toggle('visible');
+                if (factsSection.classList.contains('visible')) {
+                    learnBtn.textContent = 'Hide Facts';
+                } else {
+                    learnBtn.textContent = 'Learn More About Hypercars';
+                }
+            });
+        </script>
+    </body>
+</html>

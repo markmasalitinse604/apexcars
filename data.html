@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexCars - HyperCars Database</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" />
+</head>
+<body>
+
+  <!-- ===== Navigation Bar ===== -->
+  <nav>
+    <div class="nav-logo">APEX<span>CARS</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="data.html" class="active">Data</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+
+    <!-- ===== Statistic Bar ===== -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-label">Total Cars</div>
+        <div class="stat-value" id="stat-count">--</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Avg Horsepower</div>
+        <div class="stat-value" id="stat-avg-hp">--</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Fastest Car</div>
+        <div class="stat-value" id="stat-fastest" style="font-size:1rem;">--</div>
+      </div>
+    </div>
+
+    <!-- ===== Add New Car Form ===== -->
+    <div class="add-form-section">
+      <h2>+ Add a New Car</h2>
+      <form id="add-car-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="form-name">Model Name</label>
+            <input type="text" id="form-name" placeholder="e.g. Bugatti Chiron" required />
+          </div>
+          <div class="form-group">
+            <label for="form-brand">Brand</label>
+            <input type="text" id="form-brand" placeholder="e.g. Bugatti" required />
+          </div>
+          <div class="form-group">
+            <label for="form-country">Country</label>
+            <input type="text" id="form-country" placeholder="e.g. France" required />
+          </div>
+          <div class="form-group">
+            <label for="form-year">Year</label>
+            <input type="number" id="form-year" placeholder="e.g. 2022" min="1990" max="2030" required />
+          </div>
+          <div class="form-group">
+            <label for="form-hp">Horsepower</label>
+            <input type="number" id="form-hp" placeholder="e.g. 1500" min="1" required />
+          </div>
+          <div class="form-group">
+            <label for="form-speed">Top Speed (km/h)</label>
+            <input type="number" id="form-speed" placeholder="e.g. 400" min="1" required />
+          </div>
+          <div class="form-group">
+            <label for="form-price">Price (USD)</label>
+            <input type="number" id="form-price" placeholder="e.g. 2000000" min="1" required />
+          </div>
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="form-limited" />
+            <label for="form-limited">Limited Edition</label>
+          </div>
+          <div class="form-submit-row">
+            <button type="submit" class="btn">Add Car</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- ===== Controls for Search, Filter and Sort ===== -->
+    <div class="controls">
+      <input type="text" id="search-input" placeholder="Search by car name..." />
+      <select id="sort-select">
+        <option value="year-desc">Year: Newest First</option>
+        <option value="year-asc">Year: Oldest First</option>
+        <option value="horsepower-desc">Horsepower: High to Low</option>
+        <option value="horsepower-asc">Horsepower: Low to High</option>
+        <option value="price_usd-desc">Price: High to Low</option>
+        <option value="price_usd-asc">Price: Low to High</option>
+        <option value="top_speed_kmh-desc">Top Speed: High to Low</option>
+        <option value="top_speed_kmh-asc">Top Speed: Low to High</option>
+      </select>
+      <label>
+        <input type="checkbox" id="limited-filter" />
+        Limited Edition Only
+      </label>
+    </div>
+
+    <!-- ===== Rendered by Handlebars Car Cards ===== -->
+    <div id="cars-container" class="cars-grid"></div>
+
+  </div>
+
+  <!-- ===== Handlebars Template ===== -->
+  <script id="car-template" type="text/x-handlebars-template">
+    {{#each cars}}
+    <div class="car-card">
+      <div class="car-img-wrap">
+        <a href="images/{{image}}" data-lightbox="cars" data-title="{{name}}">
+          <img src="images/{{image}}" alt="{{name}}" class="car-img" />
+        </a>
+        {{#if limited_edition}}
+        <div class="limited-badge">Limited Edition</div>
+        {{/if}}
+      </div>
+      <div class="car-body">
+        <div class="car-name">{{name}}</div>
+        <div class="car-brand">{{brand}}</div>
+        <div class="car-specs">
+          <div class="spec-row">
+            <span class="spec-label">Year</span>
+            <span class="spec-value">{{year}}</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">Horsepower</span>
+            <span class="spec-value highlight">{{horsepower}} HP</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">Top Speed</span>
+            <span class="spec-value highlight">{{top_speed_kmh}} km/h</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">Price</span>
+            <span class="spec-value">${{price_usd}}</span>
+          </div>
+        </div>
+        <div class="car-footer">
+          <span class="car-country">📍 {{country}}</span>
+          <button class="btn btn-small btn-danger delete-btn" data-id="{{id}}">Delete</button>
+        </div>
+      </div>
+    </div>
+    {{/each}}
+  </script>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p>ApexCars &copy; 2026 - Built for a final assignment</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/handlebars@4.7.8/dist/handlebars.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+  <script src="js/script.js"></script>
+
+</body>
+</html>
